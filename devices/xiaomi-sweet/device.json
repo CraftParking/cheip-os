@@ -1,0 +1,16 @@
+{
+  "name": "Xiaomi Redmi Note 10 Pro",
+  "codename": "xiaomi-sweet",
+  "arch": "aarch64",
+  "chip": "Snapdragon 732G (SM7150)",
+  "ram": "6 GB",
+  "pmos_device": "qcom-sm7150",
+  "status": "port",
+  "maintainer": "CraftParking",
+  "works": [],
+  "missing": [
+    "everything: scaffold only, nothing tested on the device yet"
+  ],
+  "install": "fastboot",
+  "notes": "Scaffold copied from the Poco F1 port (same flow: postmarketOS first, then the Cheip OS shell over SSH). Kernel is the sm7150-mainline fork (linux-postmarketos-qcom-sm7150), whose sm7150-xiaomi-sweet.dts has display (Samsung AMS667YR01 panel), Goodix GT9896 touch, GPU, Wi-Fi, modem, audio amps. India variant sweetin. Nothing here is verified on hardware yet."
+}
