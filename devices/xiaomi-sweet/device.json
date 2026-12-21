@@ -7,10 +7,21 @@
   "pmos_device": "qcom-sm7150",
   "status": "port",
   "maintainer": "CraftParking",
-  "works": [],
+  "works": [
+    "display",
+    "touch",
+    "wifi",
+    "battery",
+    "sensors",
+    "usb"
+  ],
   "missing": [
-    "everything: scaffold only, nothing tested on the device yet"
+    "audio",
+    "camera",
+    "modem",
+    "bluetooth",
+    "suspend"
   ],
   "install": "fastboot",
-  "notes": "Scaffold copied from the Poco F1 port (same flow: postmarketOS first, then the Cheip OS shell over SSH). Kernel is the sm7150-mainline fork (linux-postmarketos-qcom-sm7150), whose sm7150-xiaomi-sweet.dts has display (Samsung AMS667YR01 panel), Goodix GT9896 touch, GPU, Wi-Fi, modem, audio amps. India variant sweetin. Nothing here is verified on hardware yet."
+  "notes": "postmarketOS (Nura) edge qcom-sm7150 image 20261211-1755 flashed over fastboot: erase dtbo, flash u-boot-sm7150-xiaomi-sweet.img to boot, flash the image to userdata (as ~700 MB sparse pieces, because fastboot 37 on Windows runs out of memory on the raw 3.7 GB image). Kernel 7.1.0-rc3-sm7150. Verified on a real unit: display, touch (Goodix GTX8), Wi-Fi (ath10k), battery fuel gauge, accelerometer and ambient light through iio-sensor-proxy, USB. Not verified: Bluetooth (controller present), modem (ModemManager sees it, SIM untested), camera (/dev/video* exist), suspend. Audio: no sound card, the two AW88263S speaker amplifiers on I2C4 (0x34, 0x35) have no driver in this kernel (only aw88261 is built). Sensors: the ADSP sensor process crashed about 38 s after boot because /mnt/vendor/persist/sensors/registry did not exist; files/fix-sensors-persist.sh copies the Android persist sensors folder (persist mounted read-only) there, which fixes it. Also seen: DSI PLL lock failure and dsi_err_worker status=5 messages, brightness write returns EINVAL, usb0 stays DOWN so no USB networking from Windows. Windows needs WinUSB bound to the fastboot (18D1:D00D) and adb interfaces."
 }
